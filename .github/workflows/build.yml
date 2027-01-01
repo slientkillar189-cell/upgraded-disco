@@ -12,6 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
+      - run: for z in *.zip; do unzip -qo "$z"; done
       - run: gradle -p DeshPathTV assembleDebug
       - uses: actions/upload-artifact@v4
         with:
